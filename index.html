@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Official home of Red Cotton and Knuckz Young. Hip-hop beats, the album Empire, and Red Cotton hoodies and tees from Richmond, Virginia.">
 <meta name="twitter:image" content="https://redcottonofficial.com/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b0000'/%3E%3Ccircle cx='16' cy='10' r='4' fill='%23f6efe4'/%3E%3Ccircle cx='11' cy='14.5' r='4' fill='%23f6efe4'/%3E%3Ccircle cx='21' cy='14.5' r='4' fill='%23f6efe4'/%3E%3Crect x='15' y='15' width='2' height='11' fill='%23f6efe4'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://redcottonofficial.com/#website","url":"https://redcottonofficial.com/","name":"Red Cotton","publisher":{"@id":"https://redcottonofficial.com/#brand"}},{"@type":"Person","@id":"https://redcottonofficial.com/#knuckz","name":"Knuckz Young","jobTitle":"Rapper, producer and entertainer","url":"https://redcottonofficial.com/","image":"https://redcottonofficial.com/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"Richmond","addressRegion":"VA","addressCountry":"US"},"sameAs":["https://www.instagram.com/knuckzyoung","https://www.tiktok.com/@knuckzyoung","https://youtube.com/@knuckzyoung","https://www.facebook.com/knucksWorld/"]},{"@type":"Brand","@id":"https://redcottonofficial.com/#brand","name":"Red Cotton","slogan":"The blood that built America","url":"https://redcottonofficial.com/","logo":"https://redcottonofficial.com/og-image.jpg","sameAs":["https://www.instagram.com/knuckzyoung","https://www.tiktok.com/@knuckzyoung","https://youtube.com/@knuckzyoung","https://www.facebook.com/knucksWorld/"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://redcottonofficial.com/#website","url":"https://redcottonofficial.com/","name":"Red Cotton","publisher":{"@id":"https://redcottonofficial.com/#brand"}},{"@type":"Person","@id":"https://redcottonofficial.com/#knuckz","name":"Knuckz Young","jobTitle":"Rapper, producer and entertainer","email":"411@redcottonofficial.com","url":"https://redcottonofficial.com/","image":"https://redcottonofficial.com/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"Richmond","addressRegion":"VA","addressCountry":"US"},"sameAs":["https://www.instagram.com/knuckzyoung","https://www.tiktok.com/@knuckzyoung","https://youtube.com/@knuckzyoung","https://www.facebook.com/knucksWorld/"]},{"@type":"Brand","@id":"https://redcottonofficial.com/#brand","name":"Red Cotton","slogan":"The blood that built America","url":"https://redcottonofficial.com/","logo":"https://redcottonofficial.com/og-image.jpg","sameAs":["https://www.instagram.com/knuckzyoung","https://www.tiktok.com/@knuckzyoung","https://youtube.com/@knuckzyoung","https://www.facebook.com/knucksWorld/"]}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 <style>
 :root{--bg:#0c0c0c;--surface:#151515;--cream:#f1ece3;--ink:#141010;--red:#8b0000;--red2:#c0141c;--gold:#b9a064;--text:#ece6dc;--muted:#9a9186;--line:#2c2828;
@@ -62,6 +62,21 @@ h1 span{color:var(--red2)}
 .social{display:flex;gap:10px;margin:0 0 18px}
 .social a{width:46px;height:46px;border:1px solid var(--line);background:#111;color:var(--gold);display:flex;align-items:center;justify-content:center}
 .social a:hover{border-color:var(--red2);color:var(--text)}
+.join{margin:30px 0 8px;border:1px solid var(--line);background:#111;padding:22px 18px}
+.join p{margin:0 0 14px}
+.join .t{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.join .s{color:var(--muted);font-size:13px}
+.join form{margin:0}
+.join .formkit-fields{display:flex;gap:8px;flex-wrap:wrap}
+.join .formkit-input{flex:1 1 200px;min-width:0;background:#0c0c0c;border:1px solid var(--line);color:var(--text);padding:14px;font:400 15px "Space Mono",monospace;border-radius:0}
+.join .formkit-input:focus{outline:1px solid var(--red2)}
+.join .formkit-submit{background:var(--red);color:#f6efe4;border:1px solid var(--red);padding:14px 22px;font:700 13px "Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.join .formkit-submit[data-active]{opacity:.6}
+.join .formkit-alert{list-style:none;margin:0;padding:0;font-size:13px}
+.join .formkit-alert-error:not(:empty){color:#ff8a8a;margin:0 0 10px}
+.join .formkit-alert-success{color:var(--gold);font-size:14px;line-height:1.5;padding:4px 0}
+.join .join-note{margin:12px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+.join .join-note a{color:var(--gold)}
 </style></head><body>
 <div class="strip">Red Cotton (Est. 2025) × Knuckz — Beats, Music &amp; Merch</div>
 <header class="top"><button class="burger" id="mb" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -71,6 +86,7 @@ h1 span{color:var(--red2)}
 <nav class="menu" id="mn"><button class="close" id="cl">Close</button>
 <a class="first" href="epk.html">Press Kit<small>01 // Booking</small></a>
 <a href="shop.html">Shop<small>02 // Merch</small></a>
+<a href="story.html">Our Story<small>// History</small></a>
 <a href="https://www.even.biz/r/empire" target="_blank" rel="noopener">Empire</a>
 <a href="https://www.beatstars.com/knuckz45" target="_blank" rel="noopener">Beats</a>
 <a href="contact.html">Contact</a>
@@ -91,10 +107,34 @@ document.getElementById('cl').onclick=function(){mn.classList.remove('open')};
 <a class="btn ghost" href="shop.html">Shop merch</a>
 <p class="eyebrow gold" style="margin:26px 0 12px">Follow</p>
 <div class="social"><a href="https://www.instagram.com/knuckzyoung" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 1.9 4.2 4.6 4.4"/></svg></a><a href="https://youtube.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a><a href="https://www.facebook.com/knucksWorld/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H12.3A3.8 3.8 0 0 0 8.5 6.8V9H6v3.2h2.5V21h3.4v-8.8h2.5l.5-3.2h-3V7c0-.6.4-1 1-1h2z"/></svg></a></div>
+<section class="join" id="join">
+<p class="eyebrow" style="margin-bottom:6px">Join the list</p>
+<p class="t">First to know</p>
+<p class="s">New drops, shows, and beats. No spam.</p>
+<form action="https://app.kit.com/forms/10260467/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10260467" data-uid="369d56343e" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}">
+<ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+<div data-element="fields" class="seva-fields formkit-fields">
+<input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Your email" required type="email" autocomplete="email">
+<button data-element="submit" class="formkit-submit" type="submit"><span>Join</span></button>
+</div>
+</form>
+<p class="join-note">By joining, you agree to get emails from Red Cotton. Unsubscribe any time. See our <a href="privacy.html">privacy policy</a>.</p>
+</section>
+<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+<script>
+document.addEventListener('submit',function(e){
+var h=location.hostname;
+if(!/redcottonofficial\.com$/.test(h)&&!/pages\.dev$/.test(h)&&h!=='localhost'){
+e.preventDefault();e.stopImmediatePropagation();
+var u=document.querySelector('#join [data-element="errors"]');
+if(u){u.innerHTML='<li>Preview only: signup works on the live site.</li>';}
+}
+},true);
+</script>
 </main>
 <footer class="foot"><div class="row"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.5" r="3" fill="#f6efe4"/><circle cx="8" cy="11" r="3" fill="#f6efe4"/><circle cx="16" cy="11" r="3" fill="#f6efe4"/><path d="M12 12v8M12 16l-3-2M12 15l3-2" stroke="#f6efe4" stroke-width="1.6" stroke-linecap="round"/></svg></span>
 <span class="brand"><b>Red Cotton</b><small>Est. 2025 // Knuckz</small></span></div>
-<nav><a href="index.html">Home</a><a href="epk.html">Press Kit</a><a href="shop.html">Shop</a><a href="https://www.even.biz/r/empire" target="_blank" rel="noopener">Empire</a><a href="https://www.beatstars.com/knuckz45" target="_blank" rel="noopener">Beats</a><a href="contact.html">Contact</a></nav>
+<nav><a href="index.html">Home</a><a href="epk.html">Press Kit</a><a href="shop.html">Shop</a><a href="story.html">Our Story</a><a href="https://www.even.biz/r/empire" target="_blank" rel="noopener">Empire</a><a href="https://www.beatstars.com/knuckz45" target="_blank" rel="noopener">Beats</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
 <div class="social"><a href="https://www.instagram.com/knuckzyoung" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 1.9 4.2 4.6 4.4"/></svg></a><a href="https://youtube.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a><a href="https://www.facebook.com/knucksWorld/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H12.3A3.8 3.8 0 0 0 8.5 6.8V9H6v3.2h2.5V21h3.4v-8.8h2.5l.5-3.2h-3V7c0-.6.4-1 1-1h2z"/></svg></a></div>
 <p>© Knuckz Young · Red Cotton</p></footer>
 </body></html>
