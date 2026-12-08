@@ -63,34 +63,58 @@ main{max-width:1120px;margin:0 auto;padding:0 16px}
 .ph h2{margin:0;font:400 clamp(28px,6vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
 .ph span{font:700 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .ph.red{background:var(--red);color:#fff}
-.np{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:18px;border-bottom:3px solid #000;background:linear-gradient(135deg,#1a1a1f,#101013)}
-@media (max-width:560px){.np{grid-template-columns:84px 1fr;gap:12px;padding:14px}}
-.npc{width:100%;aspect-ratio:1;border-radius:12px;border:3px solid #000;background:linear-gradient(135deg,var(--red),var(--yellow)) center/cover no-repeat;box-shadow:5px 5px 0 #000}
+#player{border:3px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--red),var(--yellow),var(--red)) border-box}
+.np{position:relative;display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px;padding:24px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,42,54,.3),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(255,214,10,.15),transparent 60%),#0f0f12;border-bottom:3px solid #000;overflow:hidden}
+.disc{position:relative;width:176px;aspect-ratio:1}
+.rec{position:absolute;top:6%;left:6%;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#E40D17 0 16%,#0a0a0a 17% 19%,transparent 20%),repeating-radial-gradient(circle,#0d0d0f 0 2px,#1c1c21 2px 4px);box-shadow:0 8px 24px rgba(0,0,0,.6);transition:left .6s cubic-bezier(.2,.8,.2,1)}
+#player.playing .rec{left:32%;animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.npc{position:relative;z-index:2;width:72%;aspect-ratio:1;border-radius:14px;border:3px solid #000;background:linear-gradient(135deg,var(--red),var(--yellow)) center/cover no-repeat;box-shadow:0 14px 34px rgba(0,0,0,.6)}
 .npi{min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
-.npt{font:400 clamp(24px,5vw,38px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.npm{color:var(--muted);font-size:15px}
-.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
-.rb{width:52px;height:52px;border-radius:50%;border:3px solid #000;background:var(--panel2);color:var(--paper);font-size:18px;cursor:pointer;box-shadow:3px 3px 0 #000;display:inline-flex;align-items:center;justify-content:center}
-.rb.big{width:68px;height:68px;background:var(--yellow);color:#000;font-size:26px}
-.rb:hover{transform:translate(-1px,-1px)}
-.seek{display:flex;align-items:center;gap:10px;margin-top:6px}
-.seek input{flex:1;accent-color:var(--red);height:30px;min-width:0}
-.seek span{color:var(--muted);font-size:13px;min-width:38px}
-.npbuy{margin-top:8px;align-self:flex-start}
+.nplab{display:flex;align-items:center;gap:8px;font:700 12px "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.nplab i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,42,54,.7)}
+#player.playing .nplab i{animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,42,54,0)}100%{box-shadow:0 0 0 0 rgba(255,42,54,0)}}
+.npt{font:400 clamp(28px,5.5vw,46px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.npm{color:var(--muted);font-size:15px;min-height:1.4em}
+.eq{display:flex;align-items:flex-end;gap:4px;height:26px;margin:4px 0}
+.eq span{width:6px;height:6px;border-radius:2px;background:linear-gradient(var(--yellow),var(--red));transition:height .2s}
+#player.playing .eq span{animation:eqb 0.9s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.2s!important}.eq span:nth-child(3){animation-delay:-.45s!important}.eq span:nth-child(4){animation-delay:-.1s!important}.eq span:nth-child(5){animation-delay:-.6s!important}.eq span:nth-child(6){animation-delay:-.3s!important}.eq span:nth-child(7){animation-delay:-.75s!important}
+@keyframes eqb{0%,100%{height:5px}50%{height:26px}}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:6px}
+.rb{width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--paper);font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s,background .12s}
+.rb:hover{background:rgba(255,255,255,.14);transform:scale(1.07)}
+.rb.big{width:74px;height:74px;border:0;background:var(--yellow);color:#000;font-size:28px;box-shadow:0 0 0 6px rgba(255,214,10,.18),0 10px 30px rgba(255,214,10,.35)}
+.rb.big:hover{background:#FFE34D}
+.seek{display:flex;align-items:center;gap:12px;margin-top:8px}
+.seek span{color:var(--muted);font:500 13px "DM Sans",sans-serif;min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range].rng{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--red) var(--p,0%),#2a2a31 var(--p,0%));cursor:pointer;margin:0}
+input[type=range].rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:3px solid #000;box-shadow:0 0 0 3px rgba(255,214,10,.3)}
+input[type=range].rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--yellow);border:3px solid #000}
+input[type=range].rng::-moz-range-track{background:transparent}
+.npbuy{margin-top:10px;align-self:flex-start}
+@media (max-width:620px){.np{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px}.disc{width:104px}.rb.big{width:62px;height:62px}.rb{width:44px;height:44px}.seek span{min-width:70px;font-size:12px}.ctl{gap:10px}}
+.pl{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto}
+.pl .lt{position:sticky;top:0;background:#000;color:var(--yellow);font:400 18px Anton,Impact,sans-serif;padding:4px 18px;letter-spacing:.1em;z-index:1}
+.pl li:not(.lt){display:flex;align-items:stretch;border-bottom:1px solid var(--line);transition:background .12s}
+.pl li:not(.lt):hover{background:rgba(255,255,255,.04)}
+.pl li.on{background:linear-gradient(90deg,rgba(255,42,54,.22),rgba(255,214,10,.08));box-shadow:inset 5px 0 0 var(--yellow)}
+.pl .pb{flex:1;display:flex;align-items:center;gap:14px;min-width:0;min-height:68px;background:none;border:0;color:var(--paper);padding:10px 8px 10px 18px;text-align:left;cursor:pointer;font:500 16px "DM Sans",sans-serif}
+.pl .pt{position:relative;width:48px;height:48px;border-radius:9px;border:2px solid #000;background:linear-gradient(135deg,var(--red),var(--yellow)) center/cover no-repeat;flex:none}
+.pl .pi{position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;padding-left:2px}
+.pl li.on .pi{background:var(--yellow);color:#000}
+.pl .pw{flex:1;min-width:0}
+.pl .pn{display:block;font:400 21px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .pm{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .pbuy{align-self:center;margin:0 16px 0 6px;flex:none;border:3px solid #000;border-radius:9px;background:var(--yellow);color:#000;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:6px 14px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.pl .pbuy:hover{background:#FFE34D;transform:translate(-1px,-1px)}
+.nopv{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px dashed var(--line);border-radius:10px;color:var(--muted);font:700 13px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;text-align:center}
 .srch{padding:14px 18px;background:var(--panel2);border-bottom:3px solid #000}
 .srch label{display:block;font:700 12px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
 .srch input{width:100%;background:#000;color:var(--paper);border:3px solid var(--line);border-radius:10px;padding:14px 16px;font:500 18px "DM Sans",sans-serif}
 .srch input:focus{border-color:var(--yellow);outline:none}
 .srch input::placeholder{color:#7d786f}
-.pl{list-style:none;margin:0;padding:0;max-height:430px;overflow-y:auto}
-.pl .lt{position:sticky;top:0;background:#000;color:var(--yellow);font:400 18px Anton,Impact,sans-serif;padding:4px 18px;letter-spacing:.1em;z-index:1}
-.pl li button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--paper);padding:12px 18px;font:500 17px "DM Sans",sans-serif;cursor:pointer;min-height:56px}
-.pl li button:hover{background:var(--panel2)}
-.pl li.on button{background:rgba(255,214,10,.12);box-shadow:inset 5px 0 0 var(--yellow)}
-.pl .pi{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-.pl li.on .pi{background:var(--yellow);color:#000}
-.pl .pn{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl .pm{color:var(--muted);font-size:14px;white-space:nowrap}
 .none{padding:26px 18px;color:var(--muted);text-align:center;font-size:17px}
 .none a{color:var(--yellow);font-weight:700}
 .chips{display:flex;gap:10px;flex-wrap:wrap;padding:16px 18px 6px}
@@ -153,7 +177,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 #bar .tt small{color:var(--yellow);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
 #bar .rb{width:46px;height:46px;font-size:16px}
 #bar .rb.big{width:54px;height:54px;font-size:20px}
-#bar input[type=range]{flex:1;min-width:50px;accent-color:var(--red);height:30px}
+#bar input[type=range]{flex:1;min-width:50px}
 @media (max-width:520px){#bar .sk,#bar .sv{display:none}}
 footer.foot{background:#000;border-top:4px solid var(--yellow);padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;margin-top:40px}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-bottom:12px}
@@ -179,12 +203,14 @@ footer.foot{background:#000;border-top:4px solid var(--yellow);padding:28px 16px
 <section class="panel" id="player" aria-labelledby="plh">
 <div class="ph red"><h2 id="plh">Listen here</h2><span>The player &middot; A to Z</span></div>
 <div class="np">
-<div class="npc" id="npc" role="img" aria-label="Cover art"></div>
+<div class="disc"><div class="rec" aria-hidden="true"></div><div class="npc" id="npc" role="img" aria-label="Cover art"></div></div>
 <div class="npi">
+<div class="nplab"><i></i><span id="nplab">Press play</span></div>
 <div class="npt" id="npt">Pick a beat</div>
 <div class="npm" id="npm">Hit play on any beat below, or search the list.</div>
+<div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="seek"><input class="rng" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="tm">0:00 / 0:00</span></div>
 <div class="ctl"><button class="rb" id="prev" type="button" aria-label="Previous beat">&#9198;</button><button class="rb big" id="pp" type="button" aria-label="Play or pause">&#9654;</button><button class="rb" id="next" type="button" aria-label="Next beat">&#9197;</button></div>
-<div class="seek"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="tm">0:00</span></div>
 <button class="cta y sm npbuy" id="npbuy" type="button" hidden>Purchase this beat</button>
 </div>
 </div>
@@ -203,7 +229,7 @@ footer.foot{background:#000;border-top:4px solid var(--yellow);padding:28px 16px
 </main>
 <footer class="foot"><nav aria-label="Footer"><a href="index.html">Home</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav><p>&copy; Knuckz Young &middot; Red Cotton</p></footer>
 
-<div id="bar" role="region" aria-label="Now playing"><span class="ph2" id="bc"></span><div class="tt"><b id="bt"></b><small>Now playing</small></div><button class="rb sk" id="bprev" type="button" aria-label="Previous beat">&#9198;</button><button class="rb big" id="bpp" type="button" aria-label="Play or pause">&#9654;</button><button class="rb sk" id="bnext" type="button" aria-label="Next beat">&#9197;</button><input class="sv" id="bseek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+<div id="bar" role="region" aria-label="Now playing"><span class="ph2" id="bc"></span><div class="tt"><b id="bt"></b><small>Now playing</small></div><button class="rb sk" id="bprev" type="button" aria-label="Previous beat">&#9198;</button><button class="rb big" id="bpp" type="button" aria-label="Play or pause">&#9654;</button><button class="rb sk" id="bnext" type="button" aria-label="Next beat">&#9197;</button><input class="sv rng" id="bseek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
 
 <dialog id="sheet" aria-labelledby="sh"><div class="dh"><h2 id="sh">Choose a license</h2><button class="x" type="button" id="sx" aria-label="Close">&times;</button></div><div class="db"><div id="tiers"></div><button class="cta y full" id="sadd" type="button"></button><p class="fine">Pay once. Download your files and license right after checkout.</p></div></dialog>
 <dialog id="cart" aria-labelledby="ch"><div class="dh"><h2 id="ch">Your cart</h2><button class="x" type="button" id="cx" aria-label="Close">&times;</button></div><div class="db"><div id="cl"></div><div class="tot" id="ct" hidden><span>Total</span><span id="cta"></span></div><p class="err" id="cerr" role="alert"></p><button class="cta y full" id="go" type="button" hidden>Checkout now</button><p class="fine" id="cfine" hidden>Secure payment by Stripe. Have a promo code? Enter it on the next page.</p></div></dialog>
@@ -237,7 +263,7 @@ function toggle(p){if(cur&&cur.id===p.id){if(audio.paused){audio.play()}else{aud
 function step(d){var list=visible();if(!list.length)list=queue();if(!list.length)return;var i=-1;list.forEach(function(x,k){if(cur&&x.id===cur.id)i=k});var n=i<0?(d>0?0:list.length-1):(i+d+list.length)%list.length;setCur(list[n])}
 function isPlaying(p){return cur&&cur.id===p.id&&!audio.paused}
 function sync(){
-var playing=!audio.paused;
+var playing=!audio.paused;$('player').classList.toggle('playing',playing);$('nplab').textContent=playing?'Now playing':(cur?'Paused':'Press play');
 $('pp').innerHTML=playing?'&#10074;&#10074;':'&#9654;';$('bpp').innerHTML=playing?'&#10074;&#10074;':'&#9654;';
 if(cur){
 $('npt').textContent=cur.title;
@@ -252,7 +278,8 @@ document.querySelectorAll('.row').forEach(function(el){el.classList.toggle('now'
 document.querySelectorAll('.lb').forEach(function(b){var p=byId(+b.dataset.pid);var on=p&&isPlaying(p);b.firstChild.textContent=on?'Pause':'Listen here';b.querySelector('small').textContent=on?'Now playing':'Hear it first'});
 document.querySelectorAll('#pl .pi').forEach(function(s){var p=byId(+s.dataset.pid);s.innerHTML=(p&&isPlaying(p))?'&#10074;&#10074;':'&#9654;'})}
 audio.addEventListener('play',sync);audio.addEventListener('pause',sync);audio.addEventListener('ended',function(){step(1)});
-audio.addEventListener('timeupdate',function(){var v=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;$('seek').value=v;$('bseek').value=v;$('tm').textContent=fmt(audio.currentTime)});
+function prog(){var v=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;$('seek').value=v;$('bseek').value=v;var pc=(v/10)+'%';$('seek').style.setProperty('--p',pc);$('bseek').style.setProperty('--p',pc);$('tm').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)}
+audio.addEventListener('timeupdate',prog);audio.addEventListener('loadedmetadata',prog);
 function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/1000}
 $('seek').addEventListener('input',function(){seekTo(this.value)});$('bseek').addEventListener('input',function(){seekTo(this.value)});
 function pp(){if(cur){if(audio.paused){audio.play()}else{audio.pause()}}else{step(1)}}
@@ -261,18 +288,21 @@ $('npbuy').onclick=function(){if(!cur)return;if(cur.kind==='beat'){openSheet(cur
 
 function drawPlayer(){
 var ol=$('pl');ol.textContent='';var list=visible();
-if(!queue().length){var n=document.createElement('li');n.className='none';n.innerHTML='No previews yet. New beats are on the way. Follow the <a href="feed.html">Feed</a> to hear them first.';ol.appendChild(n);return}
+if(!queue().length){var n=document.createElement('li');n.className='none';n.innerHTML='Previews are loading in. Check back in a minute, or follow the <a href="feed.html">Feed</a> to hear new beats first.';ol.appendChild(n);return}
 if(!list.length){var e=document.createElement('li');e.className='none';e.textContent='No beats match "'+q1.trim()+'".';ol.appendChild(e);return}
 var last='';
 list.forEach(function(p){
 var L=(p.title.charAt(0)||'#').toUpperCase();if(!/[A-Z]/.test(L))L='#';
 if(L!==last){last=L;var h=document.createElement('li');h.className='lt';h.setAttribute('aria-hidden','true');h.textContent=L;ol.appendChild(h)}
 var li=document.createElement('li');li.dataset.pid=p.id;
-var b=document.createElement('button');b.type='button';
-var pi=document.createElement('span');pi.className='pi';pi.dataset.pid=p.id;pi.innerHTML='&#9654;';b.appendChild(pi);
-var n=document.createElement('span');n.className='pn';n.textContent=p.title;b.appendChild(n);
-var m=document.createElement('span');m.className='pm';var bits=[];if(p.bpm)bits.push(p.bpm+' BPM');if(p.key)bits.push(p.key);m.textContent=bits.join(' · ');b.appendChild(m);
-b.onclick=function(){toggle(p)};li.appendChild(b);ol.appendChild(li)});
+var b=document.createElement('button');b.type='button';b.className='pb';b.setAttribute('aria-label','Play '+p.title);
+var th=document.createElement('span');th.className='pt';if(p.cover)th.style.backgroundImage='url('+p.cover+')';
+var pi=document.createElement('span');pi.className='pi';pi.dataset.pid=p.id;pi.innerHTML='&#9654;';th.appendChild(pi);b.appendChild(th);
+var w=document.createElement('span');w.className='pw';var n=document.createElement('span');n.className='pn';n.textContent=p.title;w.appendChild(n);
+var m=document.createElement('span');m.className='pm';var bits=[];if(p.bpm)bits.push(p.bpm+' BPM');if(p.key)bits.push(p.key);if(p.tags.length)bits.push(p.tags.slice(0,2).join(' / '));m.textContent=bits.join(' \u00B7 ');w.appendChild(m);b.appendChild(w);
+b.onclick=function(){toggle(p)};li.appendChild(b);
+var by=document.createElement('button');by.type='button';by.className='pbuy';by.textContent='Buy '+money(lowest(p));by.setAttribute('aria-label','Buy '+p.title);by.onclick=function(){openSheet(p)};li.appendChild(by);
+ol.appendChild(li)});
 sync()}
 
 function row(p){
@@ -289,7 +319,7 @@ if(p.tags.length){var tg=document.createElement('div');tg.className='tags';p.tag
 r.appendChild(i);
 var a=document.createElement('div');a.className='ra';
 if(p.preview){var lb=document.createElement('button');lb.type='button';lb.className='cta r lb';lb.dataset.pid=p.id;lb.appendChild(document.createTextNode('Listen here'));var sm=document.createElement('small');sm.textContent='Hear it first';lb.appendChild(sm);lb.onclick=function(){toggle(p)};a.appendChild(lb)}
-else{var sp=document.createElement('span');a.appendChild(sp)}
+else{var sp=document.createElement('span');sp.className='nopv';sp.textContent=p.kind==='beat'?'Preview coming soon':'No preview';a.appendChild(sp)}
 var bb=document.createElement('button');bb.type='button';bb.className='cta y';
 var main=document.createElement('span');var sub=document.createElement('small');
 if(p.kind==='beat'){main.textContent=inCart(p)?'Change license':'Purchase beat here';sub.textContent=(inCart(p)?'In your cart':'From '+money(lowest(p)))}
