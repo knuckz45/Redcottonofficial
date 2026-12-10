@@ -16,15 +16,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Beats & Sounds","url":"https://redcottonofficial.com/beats","isPartOf":{"@id":"https://redcottonofficial.com/#website"},"about":{"@id":"https://redcottonofficial.com/#knuckz"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
 <style>
-:root{--ink:#0B0B0D;--panel:#151518;--panel2:#1D1D22;--line:#2E2E35;--paper:#F5F1E8;--muted:#B3AEA4;--red:#FF2A36;--red-d:#D41521;--yellow:#FFD60A;--yellow-d:#E6BF00;--hard:#000;color-scheme:dark}
+:root{--ink:#FFF7EE;--panel:#FFFFFF;--panel2:#F3E9DC;--line:#E2D4C0;--paper:#2B2220;--muted:#6F625A;--red:#FF2A36;--red-d:#D41521;--yellow:#FFD60A;--yellow-d:#E6BF00;--hard:#2B2220;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
-.top{position:sticky;top:0;z-index:50;background:#000;border-bottom:4px solid var(--yellow);display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:4px solid var(--yellow);display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .logo{width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
 .brand{text-decoration:none;line-height:1;min-width:0;flex:1}
 .brand b{display:block;font:400 clamp(22px,6.5vw,32px) Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
@@ -112,7 +112,7 @@ input[type=range].rng::-moz-range-track{background:transparent}
 .nopv{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px dashed var(--line);border-radius:10px;color:var(--muted);font:700 13px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;text-align:center}
 .srch{padding:14px 18px;background:var(--panel2);border-bottom:3px solid #000}
 .srch label{display:block;font:700 12px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
-.srch input{width:100%;background:#000;color:var(--paper);border:3px solid var(--line);border-radius:10px;padding:14px 16px;font:500 18px "DM Sans",sans-serif}
+.srch input{width:100%;background:#fff;color:var(--paper);border:3px solid var(--line);border-radius:10px;padding:14px 16px;font:500 18px "DM Sans",sans-serif}
 .srch input:focus{border-color:var(--yellow);outline:none}
 .srch input::placeholder{color:#7d786f}
 .none{padding:26px 18px;color:var(--muted);text-align:center;font-size:17px}
@@ -133,7 +133,7 @@ input[type=range].rng::-moz-range-track{background:transparent}
 .ri h4{margin:0;font:400 clamp(22px,4vw,30px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--muted);font-size:15px;margin-top:3px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.tags span{background:#000;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;letter-spacing:.04em;text-transform:uppercase;color:var(--paper)}
+.tags span{background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;letter-spacing:.04em;text-transform:uppercase;color:var(--paper)}
 .ra{display:contents}
 @media (max-width:820px){
 .row{grid-template-columns:72px minmax(0,1fr);gap:12px 14px}
@@ -179,11 +179,18 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 #bar .rb.big{width:54px;height:54px;font-size:20px}
 #bar input[type=range]{flex:1;min-width:50px}
 @media (max-width:520px){#bar .sk,#bar .sv{display:none}}
-footer.foot{background:#000;border-top:4px solid var(--yellow);padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;margin-top:40px}
+footer.foot{background:var(--red);color:#fff;border-top:4px solid var(--yellow);padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;margin-top:40px}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-bottom:12px}
 .foot nav a{font:700 14px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;padding:8px 2px}
 .foot nav a:hover{color:var(--yellow)}
-.foot p{color:var(--muted);font-size:13px;margin:0}
+.foot nav a{color:#fff}.foot p{color:#ffe3e3;font-size:13px;margin:0}
+.np,#bar{--paper:#F5F1E8;--muted:#B3AEA4;color:#F5F1E8}
+.brand small{color:var(--red)}
+.brand b{color:var(--paper)}
+.srch label,.none a,.state a,.tier .pr,.tier summary,.trust span::before{color:var(--red-d)}
+.tier .pr{color:var(--red-d)}
+.np .nplab,.np h2,.np h3,.np .nt{color:var(--paper)}
+.np .nplab{color:var(--yellow)}
 </style></head><body>
 <header class="top">
 <a class="logo" href="index.html" aria-label="Red Cotton home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3" fill="#fff7ee"/><circle cx="8" cy="11" r="3" fill="#fff7ee"/><circle cx="16" cy="11" r="3" fill="#fff7ee"/><path d="M12 12v8M12 16l-3-2M12 15l3-2" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/></svg></a>

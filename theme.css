@@ -1,0 +1,144 @@
+/* Red Cotton bright theme: loaded after each page's own styles */
+:root{--bg:#FFF7EE;--surface:#fff;--cream:#fff;--ink:#2B2220;--red:#E40D17;--red2:#E40D17;--red-d:#B80912;--gold:#0B7A76;--sun:#FFB000;--teal:#0B7A76;--text:#2B2220;--muted:#6F625A;--line:#EADFD0;--shadow:0 6px 22px rgba(90,45,20,.10);color-scheme:light}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* ticker */
+.strip{background:var(--red);color:#fff;border:0;padding:0;overflow:hidden;white-space:nowrap;font:700 12px/1 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.strip .tick{display:inline-flex;padding:11px 0;animation:tick 38s linear infinite}
+.strip .tick span{padding-right:0}
+.strip .tick b{color:var(--sun);padding:0 16px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip .tick{animation:none}.strip{text-overflow:ellipsis}}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:3px solid var(--red);box-shadow:var(--shadow)}
+.burger i{background:var(--ink);border-radius:2px}
+.brand{color:var(--ink)}
+.brand b{font-family:"Playfair Display",Georgia,serif}
+.brand small{color:var(--red);font-family:"DM Sans",sans-serif}
+.logo{background:var(--red)}
+
+/* menu */
+.menu{background:var(--red)}
+.menu a{color:#fff;transition:transform .15s,color .15s}
+.menu a:hover{transform:translateX(8px);color:var(--sun)}
+.menu a.first{color:var(--sun)}
+.menu a small{color:#fff;opacity:.85;font-family:"DM Sans",sans-serif}
+.close{border:2px solid #fff;color:#fff;border-radius:999px;font-family:"DM Sans",sans-serif;padding:10px 18px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 14px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 0 var(--red-d);margin:0 8px 14px 0;transition:transform .12s,box-shadow .12s,background .12s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--red-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.ghost:hover{box-shadow:0 6px 0 var(--ink)}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #b97d00}
+.btn.sun:hover{box-shadow:0 6px 0 #b97d00}
+.eyebrow{color:var(--red);font:700 12px "DM Sans",sans-serif;letter-spacing:.22em}
+.eyebrow.gold{color:var(--teal);font-weight:700}
+
+/* headings */
+h1,.story h1{color:var(--ink)}
+h1 span,.story h1 span{color:var(--red)}
+.lede,.story .lede{color:var(--teal);font:700 13px "DM Sans",sans-serif;letter-spacing:.16em}
+h2,.story h2{color:var(--red);font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:.2em}
+.story h2{border-top:2px dashed var(--line)}
+.story a,.contact a:not(.btn){color:var(--teal);font-weight:700}
+.story h3+p{color:var(--muted)}
+.mail{color:var(--ink)}
+.note{color:var(--muted)}
+
+/* cards */
+.photo{border:0;border-radius:24px;box-shadow:var(--shadow);position:relative}
+.pc,.prod{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pc:hover,.prod:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 12px 28px rgba(90,45,20,.16)}
+.pi span,.prod span{color:var(--red);font-weight:700}
+.pi small,.prod small{color:var(--muted)}
+.pi b{font-family:"DM Sans",sans-serif}
+
+/* social */
+.social a{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:50%;transition:transform .12s,background .12s,color .12s}
+.social a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px) rotate(-6deg)}
+
+/* signup card */
+.join{background:var(--sun);border:0;border-radius:24px;padding:24px 20px;box-shadow:0 6px 0 #b97d00;color:var(--ink)}
+.join .eyebrow{color:var(--ink)}
+.join .t{color:var(--ink);font-family:"Playfair Display",Georgia,serif}
+.join .s{color:#4a3a00;font-size:14px}
+.join .formkit-input{background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:14px 18px;font:400 16px "DM Sans",sans-serif}
+.join .formkit-input:focus{outline:3px solid #fff;outline-offset:1px}
+.join .formkit-submit{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:700 14px "DM Sans",sans-serif;letter-spacing:.1em;box-shadow:0 4px 0 #000}
+.join .formkit-alert-error:not(:empty){color:#8f0810;font-weight:700}
+.join .formkit-alert-success{color:var(--ink);font-weight:700}
+.join .join-note{color:#4a3a00}
+.join .join-note a{color:var(--ink);font-weight:700}
+
+/* footer */
+footer.foot{background:var(--red);border-top:0;color:#fff;margin-top:48px}
+.foot .logo{background:var(--ink)}
+.foot .brand,.foot .brand b{color:#fff}
+.foot .brand small{color:var(--sun)}
+.foot nav a{color:#fff;font-weight:700;font-family:"DM Sans",sans-serif}
+.foot p{color:#ffd9d9}
+.foot .social a{background:transparent;border-color:#fff;color:#fff}
+.foot .social a:hover{background:#fff;color:var(--red)}
+
+/* ---------- home ---------- */
+.home{max-width:1080px;margin:0 auto;padding:34px 18px 8px}
+.event{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:14px;box-shadow:0 6px 0 var(--ink);margin:0 0 30px;position:relative}
+.event .tagpill{position:absolute;top:-13px;left:18px;background:var(--red);color:#fff;font:700 11px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
+.ev-thumb{display:block;padding:0;border:0;background:none;cursor:zoom-in;position:relative;border-radius:14px;overflow:hidden;line-height:0}
+.ev-thumb img{width:100%;height:auto;display:block;border-radius:14px}
+.ev-thumb span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font:700 10px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 0;text-align:center}
+.event .ev h2{font:900 20px/1.15 "Playfair Display",Georgia,serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin:6px 0 6px}
+.event .ev p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5}
+.event .ev p b{color:var(--ink)}
+.event .ev .btn{margin:2px 0 0;min-height:44px;padding:0 20px;font-size:13px}
+#evbox{border:0;padding:0;background:none;max-width:min(92vw,520px);max-height:94vh;overflow:visible}
+#evbox::backdrop{background:rgba(20,10,10,.8)}
+#evbox img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;border-radius:18px}
+#evbox button{display:block;margin:0 auto 10px;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 22px;font:700 13px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+
+.hero2{display:grid;gap:26px;grid-template-columns:1fr}
+.hero2 .photo{aspect-ratio:5/4;margin:0}
+.hero2 .photo img{width:100%;height:100%;object-fit:cover;object-position:30% 18%;display:block;border-radius:24px}
+.sticker{position:absolute;right:-6px;bottom:-14px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 10px/1.15 "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(10deg);box-shadow:3px 4px 0 var(--ink)}
+.sticker b{font:900 13px/1.1 "Playfair Display",Georgia,serif;letter-spacing:.02em;margin-top:2px}
+.hero2 h1{font-size:clamp(52px,15vw,96px);line-height:.9;margin:6px 0 10px;letter-spacing:.02em}
+.hero2 h1 span{display:inline-block;background:linear-gradient(transparent 64%,var(--sun) 64% 90%,transparent 90%);padding:0 4px;margin-left:-4px}
+.hero2 .lede{margin:0 0 20px}
+.hero2 .join{margin:8px 0 26px}
+
+.listen{margin:40px 0 18px}
+.listen h2{font:900 clamp(28px,7vw,40px)/1 "Playfair Display",Georgia,serif;letter-spacing:.02em;text-transform:none;color:var(--ink);margin:0 0 6px}
+.listen .sub{color:var(--muted);margin:0 0 18px}
+.tiles{display:grid;gap:14px;grid-template-columns:1fr}
+.tile{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.tile .pl{flex:none;width:48px;height:48px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.tile:nth-child(2) .pl{background:var(--teal)}
+.tile:nth-child(3) .pl{background:var(--sun)}
+.tile:nth-child(3) svg{fill:var(--ink)}
+.tile svg{fill:#fff}
+.tile small{display:block;font:700 11px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.tile b{display:block;font:900 20px/1.15 "Playfair Display",Georgia,serif}
+.tile em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+
+@media (min-width:560px){.event{grid-template-columns:170px 1fr;padding:18px;gap:22px}.event .ev h2{font-size:26px}}
+@media (min-width:900px){
+ .home{padding:44px 28px 8px}
+ .hero2{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .hero2 .photo{aspect-ratio:4/5}
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .event{grid-template-columns:200px 1fr;gap:30px}
+ .event .ev h2{font-size:32px}
+ .event .ev p{font-size:16px}
+ .shop{max-width:1000px!important}
+ .pgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:20px!important}
+ .story,.contact{max-width:720px!important}
+}
+.story a.btn{color:#fff;font-weight:700}
+.story a.btn.ghost{color:var(--ink)}
