@@ -360,7 +360,7 @@ var amt=0;
 function tiersOf(p){return p.kind==='beat'?p.tiers:[{k:'x',n:KIND_LONG[p.kind]||'Download',p:p.price,pw:p.pw,s:'dl'}]}
 function openSheet(p){sel=p;$('sh').textContent=p.title;var box=$('tiers');box.textContent='';
 var line=cart.filter(function(l){return l.p===p.id})[0];var TS=tiersOf(p);
-var pick=line?line.t:(TS[1]?TS[1].k:TS[0].k);amt=line&&line.a?line.a:0;
+var ne=TS.filter(function(x){return !x.x});var pick=line?line.t:(ne[1]?ne[1].k:(ne[0]?ne[0].k:TS[0].k));amt=line&&line.a?line.a:0;
 TS.forEach(function(t){
 var l=document.createElement('label');l.className='tier';
 var r=document.createElement('div');r.className='r';
