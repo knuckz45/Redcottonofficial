@@ -191,11 +191,11 @@ footer.foot{background:var(--red);color:#fff;border-top:4px solid var(--yellow);
 .tier .pr{color:var(--red-d)}
 .np .nplab,.np h2,.np h3,.np .nt{color:var(--paper)}
 .np .nplab{color:var(--yellow)}
-</style></head><body>
+.betab{display:inline-block;margin-left:8px;background:#FFC400;color:#2B2220;border-radius:999px;padding:2px 9px;font:900 11px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}.amt{margin:12px 0 4px;padding:12px;border:3px solid #eadcc9;border-radius:14px;background:#fffaf2}.amt label{display:block;font-weight:800;margin-bottom:6px}.amt .ai{display:flex;align-items:center;gap:6px}.amt input{width:100%;font:800 22px "DM Sans",sans-serif;padding:8px 10px;border:3px solid #2B2220;border-radius:12px}.amt .pc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.amt .pc button{border:2px solid #2B2220;background:#fff;border-radius:999px;padding:6px 12px;font:700 13px "DM Sans",sans-serif;cursor:pointer}.amt .nt{font-size:12.5px;color:#6b5b52;margin:8px 0 0}.deal{background:#fff3c4;border:2px dashed #2B2220;border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:700;font-size:14px;color:#2B2220}.jn{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px}</style></head><body>
 <header class="top">
 <a class="logo" href="index.html" aria-label="Red Cotton home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3" fill="#fff7ee"/><circle cx="8" cy="11" r="3" fill="#fff7ee"/><circle cx="16" cy="11" r="3" fill="#fff7ee"/><path d="M12 12v8M12 16l-3-2M12 15l3-2" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-<a class="brand" href="index.html"><b>Red Cotton</b><small>Beat Store</small></a>
-<nav class="navl" aria-label="Main"><a href="index.html">Home</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a></nav>
+<a class="brand" href="index.html"><b>Red Cotton</b><small>Beat Store</small><span class="betab">Beta</span></a>
+<nav class="navl" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="music.html">Music</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a></nav>
 <button class="cta y cartb" id="cartb" type="button">Cart <span class="n" id="cn">0</span></button>
 </header>
 <div class="tick" aria-hidden="true"><div><span>Original beats</span>&#9670;<span>Instant download</span>&#9670;<span>License included</span>&#9670;<span>Original beats</span>&#9670;<span>Instant download</span>&#9670;<span>License included</span>&#9670;</div></div>
@@ -234,18 +234,18 @@ footer.foot{background:var(--red);color:#fff;border-top:4px solid var(--yellow);
 </section>
 <div class="trust"><span>Instant download</span><span>Secure checkout by Stripe</span><span>License with every beat</span></div>
 </main>
-<footer class="foot"><nav aria-label="Footer"><a href="index.html">Home</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav><p>&copy; Knuckz Young &middot; Red Cotton</p></footer>
+<footer class="foot"><nav aria-label="Footer"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="music.html">Music</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav><p>&copy; Knuckz Young &middot; Red Cotton</p></footer>
 
 <div id="bar" role="region" aria-label="Now playing"><span class="ph2" id="bc"></span><div class="tt"><b id="bt"></b><small>Now playing</small></div><button class="rb sk" id="bprev" type="button" aria-label="Previous beat">&#9198;</button><button class="rb big" id="bpp" type="button" aria-label="Play or pause">&#9654;</button><button class="rb sk" id="bnext" type="button" aria-label="Next beat">&#9197;</button><input class="sv rng" id="bseek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
 
-<dialog id="sheet" aria-labelledby="sh"><div class="dh"><h2 id="sh">Choose a license</h2><button class="x" type="button" id="sx" aria-label="Close">&times;</button></div><div class="db"><div id="tiers"></div><button class="cta y full" id="sadd" type="button"></button><p class="fine">Pay once. Download your files and license right after checkout.</p></div></dialog>
-<dialog id="cart" aria-labelledby="ch"><div class="dh"><h2 id="ch">Your cart</h2><button class="x" type="button" id="cx" aria-label="Close">&times;</button></div><div class="db"><div id="cl"></div><div class="tot" id="ct" hidden><span>Total</span><span id="cta"></span></div><p class="err" id="cerr" role="alert"></p><button class="cta y full" id="go" type="button" hidden>Checkout now</button><p class="fine" id="cfine" hidden>Secure payment by Stripe. Have a promo code? Enter it on the next page.</p></div></dialog>
+<dialog id="sheet" aria-labelledby="sh"><div class="dh"><h2 id="sh">Choose a license</h2><button class="x" type="button" id="sx" aria-label="Close">&times;</button></div><div class="db"><div id="tiers"></div><div class="amt" id="amtbox" hidden></div><p class="err" id="serr" role="alert"></p><button class="cta y full" id="sadd" type="button"></button><p class="fine">Pay once. Download your files and license right after checkout.</p></div></dialog>
+<dialog id="cart" aria-labelledby="ch"><div class="dh"><h2 id="ch">Your cart</h2><button class="x" type="button" id="cx" aria-label="Close">&times;</button></div><div class="db"><div id="cl"></div><div class="deal" id="dealnote" hidden></div><div class="tot" id="ct" hidden><span>Total</span><span id="cta"></span></div><p class="err" id="cerr" role="alert"></p><label class="jn" id="jn" hidden><input id="joinb" type="checkbox"> <span>Join my email list for new drops and perks (optional)</span></label><button class="cta y full" id="go" type="button" hidden>Checkout now</button><p class="fine" id="cfine" hidden>Secure payment by Stripe. Have a promo code? Enter it on the next page.</p></div></dialog>
 <script>
 (function(){
 var API='https://feed.redcottonofficial.com';
 function $(i){return document.getElementById(i)}
 function money(c){return '$'+(c/100).toFixed(2)}
-var items=[],filter='all',cart=[],q1='',q2='',cur=null;
+var deals=[],items=[],filter='all',cart=[],q1='',q2='',cur=null;
 try{cart=JSON.parse(localStorage.getItem('rc_cart')||'[]')||[]}catch(e){cart=[]}
 function saveCart(){try{localStorage.setItem('rc_cart',JSON.stringify(cart))}catch(e){}$('cn').textContent=cart.length}
 var KIND={beat:'Beat',pack:'Pack',mpc:'MPC Exp.',plugin:'Plugin'};
@@ -256,8 +256,11 @@ function incText(s){return s.split(',').map(function(x){return LABEL[x]||x}).joi
 function cmp(a,b){return a.title.localeCompare(b.title,undefined,{sensitivity:'base',numeric:true})}
 function match(p,q){q=(q||'').trim().toLowerCase();if(!q)return true;var hay=(p.title+' '+p.tags.join(' ')+' '+(p.key||'')+' '+(p.bpm?p.bpm+' bpm':'')+' '+(KIND_LONG[p.kind]||'')).toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})}
 function byId(id){for(var i=0;i<items.length;i++){if(items[i].id===id)return items[i]}return null}
-function lowest(p){if(p.kind!=='beat')return p.price;var m=1e9;p.tiers.forEach(function(t){if(t.p<m)m=t.p});return m}
-function price(l){var p=byId(l.p);if(!p)return 0;if(p.kind!=='beat')return p.price;for(var i=0;i<p.tiers.length;i++){if(p.tiers[i].k===l.t)return p.tiers[i].p}return 0}
+function lowest(p){if(p.kind!=='beat')return p.pw?p.pw.min:p.price;var m=1e9;p.tiers.forEach(function(t){var v=t.pw?t.pw.min:t.p;if(v<m)m=v});return m}
+function tierOf(l){var p=byId(l.p);if(!p)return null;if(p.kind!=='beat')return{k:'x',n:KIND_LONG[p.kind]||'Download',p:p.price,pw:p.pw,s:'dl'};for(var i=0;i<p.tiers.length;i++){if(p.tiers[i].k===l.t)return p.tiers[i]}return null}
+function price(l){var t=tierOf(l);if(!t)return 0;if(t.pw){var a=parseInt(l.a,10)||t.pw.sug||t.pw.min;return Math.max(t.pw.min,Math.min(t.pw.max,a))}return t.p}
+function isEx(l){var t=tierOf(l);return !!(t&&t.x)}
+function dealFor(){var n=cart.filter(function(l){return !isEx(l)}).length,b=null;deals.forEach(function(d){if(n>=d.q&&(!b||d.pct>b.pct))b=d});return b}
 function tierName(l){var p=byId(l.p);if(!p||p.kind!=='beat')return'';for(var i=0;i<p.tiers.length;i++){if(p.tiers[i].k===l.t)return p.tiers[i].n}return''}
 function inCart(p){return cart.some(function(l){return l.p===p.id})}
 function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
@@ -291,11 +294,11 @@ function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/1000}
 $('seek').addEventListener('input',function(){seekTo(this.value)});$('bseek').addEventListener('input',function(){seekTo(this.value)});
 function pp(){if(cur){if(audio.paused){audio.play()}else{audio.pause()}}else{step(1)}}
 $('pp').onclick=pp;$('bpp').onclick=pp;$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};$('bprev').onclick=function(){step(-1)};$('bnext').onclick=function(){step(1)};
-$('npbuy').onclick=function(){if(!cur)return;if(cur.kind==='beat'){openSheet(cur)}else{addLine({p:cur.id,t:'x'});openCart()}};
+$('npbuy').onclick=function(){if(!cur)return;if(cur.kind==='beat'||cur.pw){openSheet(cur)}else{addLine({p:cur.id,t:'x'});openCart()}};
 
 function drawPlayer(){
 var ol=$('pl');ol.textContent='';var list=visible();
-if(!queue().length){var n=document.createElement('li');n.className='none';n.innerHTML='Previews are loading in. Check back in a minute, or follow the <a href="feed.html">Feed</a> to hear new beats first.';ol.appendChild(n);return}
+if(!queue().length){var n=document.createElement('li');n.className='none';n.innerHTML='Previews are loading in. Check back in a minute, or follow the <a href="shop.html">Shop</a><a href="music.html">Music</a><a href="feed.html">Feed</a> to hear new beats first.';ol.appendChild(n);return}
 if(!list.length){var e=document.createElement('li');e.className='none';e.textContent='No beats match "'+q1.trim()+'".';ol.appendChild(e);return}
 var last='';
 list.forEach(function(p){
@@ -332,7 +335,7 @@ var main=document.createElement('span');var sub=document.createElement('small');
 if(p.kind==='beat'){main.textContent=inCart(p)?'Change license':'Purchase beat here';sub.textContent=(inCart(p)?'In your cart':'From '+money(lowest(p)))}
 else{main.textContent=inCart(p)?'In your cart':'Get it here';sub.textContent=money(p.price)}
 bb.appendChild(main);bb.appendChild(sub);
-bb.onclick=function(){if(p.kind==='beat'){openSheet(p)}else{if(!inCart(p))addLine({p:p.id,t:'x'});openCart()}};
+bb.onclick=function(){if(p.kind==='beat'||p.pw){openSheet(p)}else{if(!inCart(p))addLine({p:p.id,t:'x'});openCart()}};
 a.appendChild(bb);r.appendChild(a);return r}
 function drawList(){
 var box=$('list');box.textContent='';var shown=0;
@@ -343,7 +346,7 @@ if(!arr.length)return;shown+=arr.length;
 var h=document.createElement('div');h.className='grp';var t=document.createElement('h3');t.textContent=g[1];h.appendChild(t);var n=document.createElement('span');n.textContent=arr.length+(arr.length===1?' item':' items')+' · A to Z';h.appendChild(n);box.appendChild(h);
 arr.forEach(function(p){box.appendChild(row(p))})});
 var st=$('state');
-if(!items.length){st.hidden=false;st.innerHTML='New beats are on the way. Follow the <a href="feed.html">Feed</a> to hear them first.'}
+if(!items.length){st.hidden=false;st.innerHTML='New beats are on the way. Follow the <a href="shop.html">Shop</a><a href="music.html">Music</a><a href="feed.html">Feed</a> to hear them first.'}
 else if(!shown){st.hidden=false;st.textContent=(q2.trim()?'Nothing matches "'+q2.trim()+'".':'Nothing here yet in this category. Check back soon.')}
 else{st.hidden=true}
 sync()}
@@ -353,47 +356,60 @@ $('q1').addEventListener('input',function(){q1=this.value;drawPlayer()});
 $('q2').addEventListener('input',function(){q2=this.value;drawList()});
 
 var sheet=$('sheet'),sel=null;
+var amt=0;
+function tiersOf(p){return p.kind==='beat'?p.tiers:[{k:'x',n:KIND_LONG[p.kind]||'Download',p:p.price,pw:p.pw,s:'dl'}]}
 function openSheet(p){sel=p;$('sh').textContent=p.title;var box=$('tiers');box.textContent='';
-var line=cart.filter(function(l){return l.p===p.id})[0];
-var pick=line?line.t:(p.tiers[1]?p.tiers[1].k:p.tiers[0].k);
-p.tiers.forEach(function(t){
+var line=cart.filter(function(l){return l.p===p.id})[0];var TS=tiersOf(p);
+var pick=line?line.t:(TS[1]?TS[1].k:TS[0].k);amt=line&&line.a?line.a:0;
+TS.forEach(function(t){
 var l=document.createElement('label');l.className='tier';
 var r=document.createElement('div');r.className='r';
-var i=document.createElement('input');i.type='radio';i.name='tier';i.value=t.k;i.checked=(t.k===pick);i.onchange=upd;r.appendChild(i);
+var i=document.createElement('input');i.type='radio';i.name='tier';i.value=t.k;i.checked=(t.k===pick);i.onchange=function(){amt=0;upd()};r.appendChild(i);
 var n=document.createElement('span');n.className='nm';n.textContent=t.n;r.appendChild(n);
-var pr=document.createElement('span');pr.className='pr';pr.textContent=money(t.p);r.appendChild(pr);l.appendChild(r);
+var pr=document.createElement('span');pr.className='pr';pr.textContent=t.pw?('from '+money(t.pw.min)):money(t.p);r.appendChild(pr);l.appendChild(r);
 var inc=document.createElement('div');inc.className='inc';inc.textContent='You get: '+incText(t.s)+' + license'+(t.x?' · Exclusive: removed from the store after purchase':'');l.appendChild(inc);
 if(t.terms){var dt=document.createElement('details');var sm=document.createElement('summary');sm.textContent='Read the terms';dt.appendChild(sm);var tp=document.createElement('p');tp.textContent=t.terms;dt.appendChild(tp);dt.addEventListener('click',function(e){e.stopPropagation()});l.appendChild(dt)}
 box.appendChild(l)});
 upd();sheet.showModal()}
 function chosen(){var c=document.querySelector('#tiers input:checked');return c?c.value:''}
-function upd(){var k=chosen(),t=null;sel.tiers.forEach(function(x){if(x.k===k)t=x});$('sadd').textContent=t?('Add to cart · '+money(t.p)):'Add to cart'}
-$('sadd').onclick=function(){var k=chosen();if(!k)return;addLine({p:sel.id,t:k});sheet.close();openCart()};
+function curT(){var k=chosen(),t=null;tiersOf(sel).forEach(function(x){if(x.k===k)t=x});return t}
+function amtVal(){var e=$('amtin');return Math.round((parseFloat(e&&e.value)||0)*100)}
+function upd(){var t=curT(),ab=$('amtbox');ab.textContent='';
+if(t&&t.pw){var w=t.pw;if(!amt||amt<w.min||amt>w.max)amt=w.sug||w.min;
+var l=document.createElement('label');l.setAttribute('for','amtin');l.textContent='Pay what you want';ab.appendChild(l);
+var ai=document.createElement('div');ai.className='ai';var d=document.createElement('b');d.textContent='$';d.style.fontSize='22px';ai.appendChild(d);var inp=document.createElement('input');inp.id='amtin';inp.type='number';inp.inputMode='decimal';inp.min=(w.min/100).toFixed(2);inp.max=(w.max/100).toFixed(2);inp.step='0.01';inp.value=(amt/100).toFixed(2);ai.appendChild(inp);ab.appendChild(ai);
+var pc=document.createElement('div');pc.className='pc';[w.min,w.sug,w.max].filter(function(v,i,a){return v&&a.indexOf(v)===i}).forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=money(v)+(v===w.min?' (lowest)':v===w.max?' (most)':'');b.onclick=function(){amt=v;inp.value=(v/100).toFixed(2);upd2()};pc.appendChild(b)});ab.appendChild(pc);
+var nt=document.createElement('p');nt.className='nt';nt.textContent='Pick any amount from '+money(w.min)+' to '+money(w.max)+'. You get the same files and the same license at every price.';ab.appendChild(nt);
+inp.oninput=function(){amt=amtVal();upd2()};ab.hidden=false}else{ab.hidden=true;amt=0}
+upd2()}
+function upd2(){var t=curT();if(!t){$('sadd').textContent='Add to cart';return}var v=t.pw?amt:t.p;$('sadd').textContent='Add to cart'+(v>0?' · '+money(v):'')}
+$('sadd').onclick=function(){var t=curT();if(!t)return;var l={p:sel.id,t:t.k};if(t.pw){var a=amtVal();if(a<t.pw.min||a>t.pw.max){$('serr').textContent='Pick an amount between '+money(t.pw.min)+' and '+money(t.pw.max)+'.';return}l.a=a}$('serr').textContent='';addLine(l);sheet.close();openCart()};
 $('sx').onclick=function(){sheet.close()};
 function addLine(l){cart=cart.filter(function(x){return x.p!==l.p});cart.push(l);saveCart();drawList()}
 
 var cd=$('cart');
 function drawCart(){var box=$('cl');box.textContent='';$('cerr').textContent='';
 cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();
-var total=0;
+var total=0,dd0=dealFor();
 cart.forEach(function(l){var p=byId(l.p);var r=document.createElement('div');r.className='ci';
-var t=document.createElement('div');t.className='t';var b=document.createElement('b');b.textContent=p.title;t.appendChild(b);var s=document.createElement('small');s.textContent=p.kind==='beat'?tierName(l):(KIND_LONG[p.kind]||'Download');t.appendChild(s);r.appendChild(t);
+var t=document.createElement('div');t.className='t';var b=document.createElement('b');b.textContent=p.title;t.appendChild(b);var s=document.createElement('small');s.textContent=p.kind==='beat'?tierName(l):(KIND_LONG[p.kind]||'Download');if(dd0&&!isEx(l))s.textContent+=' · '+dd0.pct+'% bundle deal';t.appendChild(s);r.appendChild(t);
 var pr=document.createElement('span');pr.textContent=money(price(l));r.appendChild(pr);
 var rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='Remove';rm.onclick=function(){cart=cart.filter(function(x){return x.p!==l.p});saveCart();drawCart();drawList()};r.appendChild(rm);
-box.appendChild(r);total+=price(l)});
-var has=cart.length>0;$('ct').hidden=!has;$('go').hidden=!has;$('cfine').hidden=!has;$('cta').textContent=money(total);
+box.appendChild(r);var pv=price(l);if(dd0&&!isEx(l))pv=Math.max(50,Math.round(pv*(100-dd0.pct)/100));total+=pv});
+var dn=$('dealnote');dn.hidden=!dd0;if(dd0)dn.textContent=dd0.n+': '+dd0.pct+'% off applied';else{var nx=null;deals.forEach(function(d){if(!nx||d.q<nx.q)nx=d});var cnt=cart.filter(function(l){return !isEx(l)}).length;if(nx&&cnt>0&&cnt<nx.q){dn.hidden=false;dn.textContent='Add '+(nx.q-cnt)+' more and save '+nx.pct+'% ('+nx.n+')'}}
+var has=cart.length>0;$('jn').hidden=!has;$('ct').hidden=!has;$('go').hidden=!has;$('cfine').hidden=!has;$('cta').textContent=money(total);
 if(!has){var e=document.createElement('p');e.style.color='var(--muted)';e.textContent='Your cart is empty. Find a beat you love and hit Purchase.';box.appendChild(e)}}
 function openCart(){drawCart();cd.showModal()}
 $('cartb').onclick=openCart;$('cx').onclick=function(){cd.close()};
 [sheet,cd].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 $('go').onclick=function(){var b=$('go');b.disabled=true;b.textContent='Opening secure checkout...';$('cerr').textContent='';
-fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart})})
+fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,join:$('joinb').checked,from:'beats'})})
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
 .then(function(x){if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error((x.j&&x.j.error)||'Could not start checkout.')}})
 .catch(function(e){$('cerr').textContent=e.message||'Could not start checkout.';b.disabled=false;b.textContent='Checkout now'})};
 
 saveCart();
-fetch(API+'/api/catalog').then(function(r){return r.json()}).then(function(d){items=d.items||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();render()}).catch(function(){$('state').textContent='The store could not load. Please refresh in a moment.';drawPlayer()});
+fetch(API+'/api/catalog').then(function(r){return r.json()}).then(function(d){items=d.items||[];deals=d.deals||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();render()}).catch(function(){$('state').textContent='The store could not load. Please refresh in a moment.';drawPlayer()});
 })();
 </script>
 </body></html>

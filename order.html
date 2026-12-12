@@ -51,19 +51,19 @@ fetch(API+'/api/order?o='+encodeURIComponent(k)).then(function(r){return r.json(
 if(!x.ok){msg('We could not find that order. Check the link in your email, or contact 411@redcottonofficial.com.',true);return}
 var o=x.j;m.textContent='';
 var h=document.createElement('h1');h.textContent='Thank you!';m.appendChild(h);
-var s=document.createElement('p');s.className='sub';s.textContent='Your payment of '+money(o.total)+' went through. Your files are ready below.';m.appendChild(s);
+var s=document.createElement('p');s.className='sub';s.textContent=o.total>0?('Your payment of '+money(o.total)+' went through. Your files are ready below.'):'Your free download is ready below.';m.appendChild(s);
 o.items.forEach(function(it){
 var c=document.createElement('section');c.className='card';
 var t=document.createElement('h2');t.textContent=it.title;c.appendChild(t);
 var tr=document.createElement('p');tr.className='tier';tr.textContent=it.tier;c.appendChild(tr);
 it.files.forEach(function(f){var a=document.createElement('a');a.className='btn';a.href=API+'/api/download?o='+encodeURIComponent(k)+'&f='+encodeURIComponent(f.id);
 var l=document.createElement('span');l.textContent='Download '+f.label;a.appendChild(l);var sz=document.createElement('small');sz.textContent=f.name+' ('+mb(f.size)+')';a.appendChild(sz);c.appendChild(a)});
-if(!it.files.length){var e=document.createElement('p');e.textContent='Files for this item are being added. Please check back shortly or email 411@redcottonofficial.com.';c.appendChild(e)}
+if(it.unlock){var u=document.createElement('p');u.style.cssText='background:#fff3c4;border:2px dashed #2B2220;border-radius:12px;padding:10px 12px;font-weight:700';u.textContent='Pre-order locked in. Your files unlock on '+new Date(it.unlock).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'. Come back to this same page then.';c.appendChild(u)}else if(!it.files.length){var e=document.createElement('p');e.textContent='Files for this item are being added. Please check back shortly or email 411@redcottonofficial.com.';c.appendChild(e)}
 if(it.license){var la=document.createElement('a');la.className='btn line';la.target='_blank';la.rel='noopener';la.href=API+'/api/license?o='+encodeURIComponent(k)+'&i='+it.id;var ls=document.createElement('span');ls.textContent='View and print your license';la.appendChild(ls);c.appendChild(la)}
 m.appendChild(c)});
 var n=document.createElement('div');n.className='note';n.textContent='Bookmark this page. It is your permanent download link, and each file can be downloaded up to 25 times. Need help? Email 411@redcottonofficial.com.';m.appendChild(n);
 var b=document.createElement('a');b.className='back';b.href='beats.html';b.textContent='Keep shopping';m.appendChild(b);
-try{localStorage.removeItem('rc_cart')}catch(e){}
+try{localStorage.removeItem('rc_cart');localStorage.removeItem('rc_mcart')}catch(e){}
 }).catch(function(){msg('Something went wrong loading your downloads. Please refresh.')})}
 var o=q.get('o'),s=q.get('s');
 if(o&&/^[a-f0-9]{48}$/.test(o)){show(o)}
