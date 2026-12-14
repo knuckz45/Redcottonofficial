@@ -74,10 +74,19 @@ body.rc-store .top{position:sticky;top:var(--rc-bar)}
 @media(prefers-reduced-motion:reduce){.lbl-in{animation:none}.rcmenu,.rcmenu.open{transition:none}html{scroll-behavior:auto}}
 
 body.rc-page main h1,body.rc-page main h2,body.rc-page main h3{font-family:var(--rc-serif);letter-spacing:-.01em}
-.bead .tip{animation:tipfade 1s ease 7s forwards}
-@keyframes tipfade{to{opacity:0}}
 body.rcx .foot p.big{opacity:1;color:var(--rc-cotton);font-size:clamp(54px,17vw,200px);letter-spacing:-.03em;text-transform:none;margin:0 0 18px}
 body.rcx .foot p.big em{color:var(--rc-red)}
 body.rcx.rc-store{background:var(--ink,#FFF7EE);color:var(--paper,#2B2220);font-family:inherit;overflow-x:clip}
 body.rc-store #rcstage{display:none}
 html:has(body.rc-store){background:#FFF7EE}
+
+.bead{width:64px;height:64px;margin:-32px 0 0 -32px}
+.bead .sp{inset:6px;border-width:4px;box-shadow:0 8px 22px #000b,0 0 0 3px var(--rc-gold),inset 0 0 0 3px #0003}
+.bead .sp::after{inset:26%;background:var(--rc-cotton) linear-gradient(var(--rc-ink),var(--rc-ink)) center 30%/54% 3px no-repeat;box-shadow:0 0 0 2px var(--rc-ink)}
+.bead .sp::before{content:"";position:absolute;inset:36%;z-index:2;background:linear-gradient(var(--rc-ink) 0 0) 50% 0/100% 3px no-repeat,linear-gradient(var(--rc-ink) 0 0) 50% 50%/100% 3px no-repeat,linear-gradient(var(--rc-ink) 0 0) 50% 100%/100% 3px no-repeat}
+.bead::before{content:"";position:absolute;inset:2px;border-radius:50%;border:3px solid var(--rc-gold);animation:rcping 1.8s ease-out infinite;pointer-events:none}
+@keyframes rcping{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.bead .tip{font-size:12px;padding:8px 12px;background:var(--rc-gold);color:var(--rc-ink);border:2px solid var(--rc-ink);box-shadow:0 4px 12px #0008;opacity:1;right:calc(100% + 2px)}
+.bead.used .tip{opacity:1}
+body.rc-store .bead .tip{left:calc(100% + 2px)}
+@media(prefers-reduced-motion:reduce){.bead::before{animation:none;opacity:.6}}

@@ -12,7 +12,7 @@ var h='<button class="rcclose" type="button">Close</button><ol>';
 L.forEach(function(l,i){h+='<li><a href="'+l[0]+'"><span class="n">'+(i<9?'0':'')+(i+1)+'</span><b>'+l[1]+'</b><small>'+l[2]+'</small></a></li>'});
 h+='</ol><p class="care">100% cotton &middot; Made in Richmond, VA &middot; <a href="privacy.html">Privacy</a></p>';
 menu.innerHTML=h;B.appendChild(menu);
-var bead=el('button','bead','<span class="sp"></span><span class="tip">'+(store?'Menu':'Pull')+'</span>');bead.id='rcbead';bead.type='button';
+var bead=el('button','bead','<span class="sp"></span><span class="tip">'+(store?'☰ Menu':'☰ Menu · pull')+'</span>');bead.id='rcbead';bead.type='button';
 bead.setAttribute('aria-label','Open menu');bead.setAttribute('aria-expanded','false');bead.setAttribute('aria-controls','rcmenu');
 B.appendChild(bead);
 var isOpen=false,used=false;
