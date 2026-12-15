@@ -113,3 +113,14 @@ else onScroll();
 var ps=[].slice.call(D.querySelectorAll('.patch,.rise'));
 if('IntersectionObserver' in W&&!reduce){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});ps.forEach(function(p){io.observe(p)})}else ps.forEach(function(p){p.classList.add('in')});
 })();
+/* live-now pill: shows on every page while Knuckz is streaming */
+(function(){
+try{
+ fetch('https://feed.redcottonofficial.com/api/live').then(function(r){return r.ok?r.json():null}).then(function(l){
+  if(!l||!l.on)return;
+  var a=document.createElement('a');a.className='livepill';a.href=(/feed\.html/.test(location.pathname)?'':'feed.html')+'#live';
+  a.innerHTML='<i></i>LIVE NOW';a.setAttribute('aria-label','Knuckz is live now. Watch on the feed.');
+  document.body.appendChild(a);
+ }).catch(function(){});
+}catch(e){}
+})();
