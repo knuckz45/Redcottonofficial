@@ -1,0 +1,14 @@
+{
+  // OPTIONAL. Only add this if you want link previews (Google, iMessage, Instagram) to show your Studio edits.
+  // 1) Name is set to redcottonofficial. Confirm it matches your site Worker in Cloudflare.
+  // 2) Upload this file, site-worker.js and .assetsignore to the TOP of your GitHub repo (next to index.html).
+  // If the deploy ever fails, delete wrangler.jsonc from GitHub and the site goes back to how it was.
+  "name": "redcottonofficial",
+  "main": "site-worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
