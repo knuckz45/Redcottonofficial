@@ -68,9 +68,9 @@ h2{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red2)
 .social a{width:46px;height:46px;border:1px solid var(--line);background:#111;color:var(--gold);display:flex;align-items:center;justify-content:center}
 .social a:hover{border-color:var(--red2);color:var(--text)}
 </style>
-<link rel="stylesheet" href="theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;display=swap"><link rel="stylesheet" href="rc.css"></head><body class="rcx rc-page">
+<link rel="stylesheet" href="theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;display=swap"><link rel="stylesheet" href="rc.css"></head><body class="rcx rc-page" data-rcp="contact">
 <a class="skip" href="#main">Skip to content</a>
-<a class="lbl" href="music.html" aria-label="New single Transitions, out now. Hear it on the Music page."><span class="lbl-in" aria-hidden="true"><span>100% cotton</span><i>&#10022;</i><span>Made in Richmond, VA</span><i>&#10022;</i><span>Do not bleach the truth</span><i>&#10022;</i><span>The blood that built America</span><i>&#10022;</i><span>New single: Transitions</span><i>&#10022;</i><span>Tumble dry low, stay loud</span><i>&#10022;</i><span>100% cotton</span><i>&#10022;</i><span>Made in Richmond, VA</span><i>&#10022;</i><span>Do not bleach the truth</span><i>&#10022;</i><span>The blood that built America</span><i>&#10022;</i><span>New single: Transitions</span><i>&#10022;</i><span>Tumble dry low, stay loud</span><i>&#10022;</i></span></a>
+<a class="lbl" href="music.html" data-rc-href="g.ticker.href" aria-label="New single Transitions, out now. Hear it on the Music page."><span class="lbl-in" aria-hidden="true" data-rc-lines="g.ticker"><span>100% cotton</span><i>&#10022;</i><span>Made in Richmond, VA</span><i>&#10022;</i><span>Do not bleach the truth</span><i>&#10022;</i><span>The blood that built America</span><i>&#10022;</i><span>New single: Transitions</span><i>&#10022;</i><span>Tumble dry low, stay loud</span><i>&#10022;</i><span>100% cotton</span><i>&#10022;</i><span>Made in Richmond, VA</span><i>&#10022;</i><span>Do not bleach the truth</span><i>&#10022;</i><span>The blood that built America</span><i>&#10022;</i><span>New single: Transitions</span><i>&#10022;</i><span>Tumble dry low, stay loud</span><i>&#10022;</i></span></a>
 
 
 
@@ -79,9 +79,41 @@ h2{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red2)
 <main id="main" class="contact">
 <p class="eyebrow">03 // Contact</p>
 <h1>Get in<br><span style="color:var(--red2)">touch</span></h1>
-<p class="lede">Bookings · Collabs · Beats</p>
+<p class="lede" data-rc="contact.lede">Bookings · Collabs · Beats</p>
 <a class="btn" href="mailto:411@redcottonofficial.com?subject=Red%20Cotton%20Inquiry">Email Knuckz</a>
 <p class="mail">411@redcottonofficial.com</p>
+<h2 id="book">Book Knuckz</h2>
+<p class="lede" data-rc="contact.book.text" style="font-size:16px;margin:0 0 14px">Shows, features, interviews, production. Send the details and Knuckz will get back to you.</p>
+<form id="bkf" class="bkf" novalidate>
+<label for="bn">Your name</label><input id="bn" name="name" type="text" maxlength="80" autocomplete="name" required>
+<label for="be">Email</label><input id="be" name="email" type="email" maxlength="120" autocomplete="email" required>
+<label for="bp">Phone (optional)</label><input id="bp" name="phone" type="tel" maxlength="30" autocomplete="tel">
+<label for="bk">What is it for?</label><select id="bk" name="kind"><option>Live show</option><option>Feature / collab</option><option>Production / beats</option><option>Interview / press</option><option>Something else</option></select>
+<label for="bd">Date (optional)</label><input id="bd" name="date" type="text" maxlength="40" placeholder="Jan 10, 2027">
+<label for="bl">City / venue (optional)</label><input id="bl" name="place" type="text" maxlength="100">
+<label for="bb">Budget (optional)</label><input id="bb" name="budget" type="text" maxlength="40" placeholder="$500">
+<label for="bm">Details</label><textarea id="bm" name="msg" rows="5" maxlength="1500" required></textarea>
+<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+<p id="bks" role="status" aria-live="polite" style="min-height:1.5em;margin:10px 0"></p>
+<button class="btn" id="bkb" type="submit">Send request</button>
+</form>
+<style>
+.bkf{max-width:520px}.bkf label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.bkf input,.bkf select,.bkf textarea{width:100%;background:#fff;color:#120D0C;border:2px solid #120D0C;border-radius:10px;padding:12px;font:16px "DM Sans",system-ui,sans-serif}
+.bkf textarea{resize:vertical}.bkf input:focus,.bkf select:focus,.bkf textarea:focus{outline:3px solid #E9B949;outline-offset:2px}
+#bks.err{color:#B3000C}#bks.ok{color:#0B6B3A;font-weight:700}
+</style>
+<script>
+(function(){var f=document.getElementById('bkf'),st=document.getElementById('bks'),b=document.getElementById('bkb');
+f.addEventListener('submit',function(e){e.preventDefault();st.className='';st.textContent='';
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+if(!d.name||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email||'')||!d.msg){st.className='err';st.textContent='Please add your name, a real email and a short message.';return}
+b.disabled=true;st.textContent='Sending...';
+fetch('https://feed.redcottonofficial.com/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+if(!x.ok)throw new Error((x.j&&x.j.error)||'Could not send.');f.reset();st.className='ok';st.textContent='Sent. Knuckz will get back to you by email.'}).catch(function(err){st.className='err';st.textContent=err.message+' You can also email 411@redcottonofficial.com.'}).then(function(){b.disabled=false})});
+if(location.hash==='#book'){setTimeout(function(){var h=document.getElementById('book');if(h)h.scrollIntoView()},300)}})();
+</script>
+
 <h2>Follow</h2>
 <div class="social"><a href="https://www.instagram.com/knuckzyoung" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 1.9 4.2 4.6 4.4"/></svg></a><a href="https://youtube.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a><a href="https://www.facebook.com/knucksWorld/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H12.3A3.8 3.8 0 0 0 8.5 6.8V9H6v3.2h2.5V21h3.4v-8.8h2.5l.5-3.2h-3V7c0-.6.4-1 1-1h2z"/></svg></a></div>
 </main>
@@ -89,4 +121,5 @@ h2{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red2)
 <nav aria-label="Footer"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="beats.html">Beats</a><a href="music.html">Music</a><a href="feed.html">Feed</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
 <div class="social"><a href="https://www.instagram.com/knuckzyoung" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 1.9 4.2 4.6 4.4"/></svg></a><a href="https://youtube.com/@knuckzyoung" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a><a href="https://www.facebook.com/knucksWorld/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H12.3A3.8 3.8 0 0 0 8.5 6.8V9H6v3.2h2.5V21h3.4v-8.8h2.5l.5-3.2h-3V7c0-.6.4-1 1-1h2z"/></svg></a></div>
 <p>&copy; Knuckz Young &middot; Red Cotton &middot; Richmond, VA</p></footer>
+<script src="rcsite.js"></script>
 <script src="rc.js"></script></body></html>
