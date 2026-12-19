@@ -317,6 +317,7 @@ var pi=document.createElement('span');pi.className='pi';pi.dataset.pid=p.id;pi.i
 var w=document.createElement('span');w.className='pw';var n=document.createElement('span');n.className='pn';n.textContent=p.title;w.appendChild(n);
 var m=document.createElement('span');m.className='pm';var bits=[];if(p.bpm)bits.push(p.bpm+' BPM');if(p.key)bits.push(p.key);if(p.tags.length)bits.push(p.tags.slice(0,2).join(' / '));m.textContent=bits.join(' \u00B7 ');w.appendChild(m);b.appendChild(w);
 b.onclick=function(){toggle(p)};li.appendChild(b);
+if(window.rcShBtn){var sh0=rcShBtn(p.title,function(){return location.origin+location.pathname+'#b'+p.id},'Check out this beat: '+p.title,false);sh0.classList.add('ic');sh0.style.alignSelf='center';sh0.style.flex='none';li.appendChild(sh0)}
 var by=document.createElement('button');by.type='button';by.className='pbuy';by.textContent='Buy '+money(lowest(p));by.setAttribute('aria-label','Buy '+p.title);by.onclick=function(){openSheet(p)};li.appendChild(by);
 ol.appendChild(li)});
 sync()}
@@ -332,6 +333,7 @@ if(p.kind==='beat'){bits.push('From '+money(lowest(p)))}
 if(bits.length){var m=document.createElement('div');m.className='meta';m.textContent=bits.join('  ·  ');i.appendChild(m)}
 if(p.desc&&p.kind!=='beat'){var d=document.createElement('div');d.className='meta';d.textContent=p.desc.length>130?p.desc.slice(0,127)+'...':p.desc;i.appendChild(d)}
 if(p.tags.length){var tg=document.createElement('div');tg.className='tags';p.tags.slice(0,5).forEach(function(t){var s=document.createElement('span');s.textContent=t;tg.appendChild(s)});i.appendChild(tg)}
+var shw=document.createElement('div');shw.style.marginTop='8px';if(window.rcShBtn){shw.appendChild(rcShBtn(p.title,function(){return location.origin+location.pathname+'#b'+p.id},'Check out this beat: '+p.title));i.appendChild(shw)}
 r.appendChild(i);
 var a=document.createElement('div');a.className='ra';
 if(p.preview){var lb=document.createElement('button');lb.type='button';lb.className='cta r lb';lb.dataset.pid=p.id;lb.appendChild(document.createTextNode('Listen here'));var sm=document.createElement('small');sm.textContent='Hear it first';lb.appendChild(sm);lb.onclick=function(){toggle(p)};a.appendChild(lb)}
@@ -415,7 +417,7 @@ fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/js
 .catch(function(e){$('cerr').textContent=e.message||'Could not start checkout.';b.disabled=false;b.textContent='Checkout now'})};
 
 saveCart();
-fetch(API+'/api/catalog').then(function(r){return r.json()}).then(function(d){items=d.items||[];deals=d.deals||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();render()}).catch(function(){$('state').textContent='The store could not load. Please refresh in a moment.';drawPlayer()});
+fetch(API+'/api/catalog').then(function(r){return r.json()}).then(function(d){items=d.items||[];deals=d.deals||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();render();var hm=/^#b(\d+)$/.exec(location.hash);if(hm){var js1='[data-rid="'+hm[1]+'"]';if(window.rcJump)rcJump(js1);else addEventListener('load',function(){rcJump(js1)})}}).catch(function(){$('state').textContent='The store could not load. Please refresh in a moment.';drawPlayer()});
 })();
 </script>
 <script src="rcsite.js"></script>

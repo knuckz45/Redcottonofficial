@@ -264,7 +264,7 @@ au.onended=function(){playing=null;paint()};
 function paint(){document.querySelectorAll('.trk').forEach(function(b){var on=playing&&b.dataset.u===playing&&!au.paused;b.setAttribute('aria-pressed',on?'true':'false');b.firstChild.textContent=on?'❚❚':'▶'})}
 function play(u){if(playing===u&&!au.paused){au.pause();paint();return}if(playing!==u){au.src=u;playing=u}if(window.__rcPause)window.__rcPause();au.play().catch(function(){});paint()}
 au.onpause=paint;au.onplay=paint;
-function card(p){var c=document.createElement('article');c.className='mc';
+function card(p){var c=document.createElement('article');c.className='mc';c.dataset.rid=p.id;
 var cv=document.createElement('div');cv.className='cv';if(p.cover)cv.style.backgroundImage='url("'+p.cover+'")';
 if(p.rel){var tg=document.createElement('span');tg.className='tg';tg.textContent='Pre-order · out '+fmtDate(p.rel);cv.appendChild(tg)}else if(p.free){var t2=document.createElement('span');t2.className='tg';t2.textContent='Free';cv.appendChild(t2)}
 c.appendChild(cv);var bd=document.createElement('div');bd.className='bd';
@@ -281,6 +281,7 @@ f.appendChild(go);bd.appendChild(f)}
 else{var pr=document.createElement('div');pr.className='pr';var lo=lowest(p),mx=0;(p.eds||[]).forEach(function(e){if(e.max>mx)mx=e.max});pr.textContent=mx>lo?('Pay what you want · from '+money(lo)):money(lo);bd.appendChild(pr);
 var ls=(p.eds||[]).filter(function(e){return e.left!==null&&e.left!==undefined});if(ls.length){var e2=document.createElement('div');e2.className='ed left';e2.textContent=ls.map(function(e){return e.left>0?e.n+': only '+e.left+' left':e.n+': sold out'}).join(' · ');bd.appendChild(e2)}
 var bt=document.createElement('button');bt.type='button';bt.className='cta y';var open=(p.eds||[]).some(function(e){return e.left!==0});bt.textContent=!open?'Sold out':(p.rel?'Pre-order':'Buy')+' · '+(mx>lo?'from ':'')+money(lo);bt.disabled=!open;bt.onclick=function(){openSheet(p)};bd.appendChild(bt)}
+var shw=document.createElement('div');shw.style.marginTop='10px';if(window.rcShBtn){shw.appendChild(rcShBtn(p.title,function(){return location.origin+location.pathname+'#r'+p.id},'Listen to '+p.title));bd.appendChild(shw)}
 c.appendChild(bd);return c}
 function draw(){['single','album','free'].forEach(function(k){var arr=items.filter(function(p){return p.kind===k}).sort(function(a,b){return b.t-a.t});var g=$('g_'+k);g.textContent='';$('s_'+k).hidden=!arr.length;arr.forEach(function(p){g.appendChild(card(p))})});
 $('state').hidden=items.length>0;if(!items.length)$('state').textContent='New music is on the way. Check back soon.';
@@ -323,7 +324,7 @@ $('cartb').onclick=openCart;$('cx').onclick=function(){cd.close()};
 $('go').onclick=function(){var b=$('go');b.disabled=true;b.textContent='Opening secure checkout...';$('cerr').textContent='';
 fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,join:$('joinb').checked,from:'music'})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error((x.j&&x.j.error)||'Could not start checkout.')}}).catch(function(e){$('cerr').textContent=e.message||'Could not start checkout.';b.disabled=false;b.textContent='Checkout now'})};
 saveCart();
-fetch(API+'/api/catalog?k=music').then(function(r){return r.json()}).then(function(d){items=d.items||[];deals=d.deals||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();draw()}).catch(function(){$('state').textContent='The music could not load. Please refresh in a moment.'});
+fetch(API+'/api/catalog?k=music').then(function(r){return r.json()}).then(function(d){items=d.items||[];deals=d.deals||[];cart=cart.filter(function(l){return byId(l.p)&&price(l)>0});saveCart();draw();var hr=/^#r(\d+)$/.exec(location.hash);if(hr){var js1='[data-rid="'+hr[1]+'"]';if(window.rcJump)rcJump(js1);else addEventListener('load',function(){rcJump(js1)})}}).catch(function(){$('state').textContent='The music could not load. Please refresh in a moment.'});
 })();
 </script>
 <div class="fp" id="fp" role="region" aria-label="Music player"><div class="fc" id="fpc"></div><div class="ft"><b id="ftt"></b><small id="fta"></small><div class="fr"><span id="fpt">0:00</span><input id="fpr" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="fpe">0:00</span></div></div><div class="fb"><button type="button" id="fpv" aria-label="Previous">⏮</button><button type="button" class="pp" id="fpp" aria-label="Play">▶</button><button type="button" id="fpn" aria-label="Next">⏭</button><button type="button" class="hm" id="fps" aria-pressed="false" aria-label="Shuffle">⇄</button><button type="button" class="hm" id="fpsh" aria-label="Share this song">⤴</button><button type="button" id="fpx" aria-label="Close player">✕</button></div><div id="fpf" hidden style="position:absolute;left:50%;top:-44px;transform:translateX(-50%);background:#000;color:#fff;border:2px solid var(--yellow);border-radius:99px;padding:6px 14px;font:700 13px 'DM Sans',sans-serif" role="status"></div></div>

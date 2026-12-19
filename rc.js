@@ -124,3 +124,14 @@ try{
  }).catch(function(){});
 }catch(e){}
 })();
+
+/* share buttons: native share sheet on phones, copy-link everywhere else */
+(function(){
+var tm;function toast(t){var e=document.getElementById('rcshtoast');if(!e){e=document.createElement('div');e.id='rcshtoast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.className='on';clearTimeout(tm);tm=setTimeout(function(){e.className=''},2200)}
+function copy(u){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){toast(u)})}else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast('Link copied')}catch(e){toast(u)}i.remove()}}
+window.rcShare=function(title,url,text){if(navigator.share){navigator.share({title:title,text:text||title,url:url}).catch(function(){})}else copy(url)};
+window.rcShBtn=function(title,url,text,label){var b=document.createElement('button');b.type='button';b.className='rcsh';b.setAttribute('aria-label','Share '+title);
+b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>'+(label===false?'':'<span>Share</span>');
+b.onclick=function(e){e.preventDefault();e.stopPropagation();rcShare(title,typeof url==='function'?url():url,text)};return b};
+window.rcJump=function(sel){var el=document.querySelector(sel);if(!el)return false;setTimeout(function(){try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){el.scrollIntoView()}el.classList.add('rcflash');setTimeout(function(){el.classList.remove('rcflash')},2600)},250);return true};
+})();
